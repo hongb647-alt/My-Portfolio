@@ -125,25 +125,33 @@ header {
     font-weight: bold;
     border: 2px solid #2563EB;
     border-radius: 8px;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
 }
 
-.btn-primary {
-    background-color: #2563EB;
-    color: #FFFFFF;
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: translateY(0);      /* nhấn xuống thì nút hạ về */
+    box-shadow: none;
 }
 
 .btn-primary:hover {
     background-color: #1D4ED8;
     border-color: #1D4ED8;
-}
-
-.btn-outline {
-    background-color: transparent;
-    color: #2563EB;
+    color: #FFFFFF; 
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
 }
 
 .btn-outline:hover {
-    background-color: #EFF6FF;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
 }
 
 .section {
@@ -210,10 +218,7 @@ header {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
-.card:hover {
-    border-color: #2563EB;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
-}
+
 
 .tech {
     font-size: 14px;
@@ -230,14 +235,7 @@ header {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
-.hobby-list li {
-    padding: 12px 18px;
-    margin-bottom: 10px;
-    background-color: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-left: 6px solid #2563EB;
-    border-radius: 8px;
-}
+
 
 .contact-list {
     padding: 24px;
@@ -277,3 +275,72 @@ footer p {
         font-size: 32px;
     }
 }
+
+
+/* ================================
+   SỞ THÍCH - 3 HỘP NẰM NGANG
+================================ */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.hobby-card {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hobby-card .icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.hobby-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.hobby-card p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ================================
+   HIỆU ỨNG ĐỒNG NHẤT CHO CÁC HỘP
+================================ */
+.card,
+.hobby-card,
+.education-box,
+.about-info,
+.contact-list {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.card:hover,
+.hobby-card:hover,
+.education-box:hover,
+.about-info:hover,
+.contact-list:hover {
+    border-color: #2563EB;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    transform: translateY(-4px);
+}
+
+/* ================================
+   HIỂN THỊ TRÊN MÀN HÌNH NHỎ
+================================ */
+@media (max-width: 700px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+
